@@ -1,0 +1,14 @@
+{
+  "provider": "mock",
+  "ip": "192.0.2.77",
+  "malicious": 3,
+  "suspicious": 1,
+  "verdict": "suspicious",
+  "raw": {
+    "ip": "192.0.2.77",
+    "country": "FR",
+    "as_owner": "Demo ISP E",
+    "last_analysis_stats": {"malicious": 3, "suspicious": 1, "harmless": 70, "undetected": 5},
+    "comments": []
+  }
+}

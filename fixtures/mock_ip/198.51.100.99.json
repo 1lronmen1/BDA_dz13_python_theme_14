@@ -1,0 +1,14 @@
+{
+  "provider": "mock",
+  "ip": "198.51.100.99",
+  "malicious": 12,
+  "suspicious": 3,
+  "verdict": "malicious",
+  "raw": {
+    "ip": "198.51.100.99",
+    "country": "US",
+    "as_owner": "Demo Cloud C",
+    "last_analysis_stats": {"malicious": 12, "suspicious": 3, "harmless": 55, "undetected": 5},
+    "comments": ["SOC: C2-сервер, наблюдали beacon каждые 60 с", "SOC: блокировать на периметре"]
+  }
+}

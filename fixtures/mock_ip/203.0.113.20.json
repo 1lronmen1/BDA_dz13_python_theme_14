@@ -1,0 +1,14 @@
+{
+  "provider": "mock",
+  "ip": "203.0.113.20",
+  "malicious": 7,
+  "suspicious": 2,
+  "verdict": "malicious",
+  "raw": {
+    "ip": "203.0.113.20",
+    "country": "RU",
+    "as_owner": "Demo Hosting B",
+    "last_analysis_stats": {"malicious": 7, "suspicious": 2, "harmless": 60, "undetected": 5},
+    "comments": ["SOC: сканирует порты по SSH"]
+  }
+}
