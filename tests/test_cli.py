@@ -4,6 +4,7 @@ import json
 
 import pytest
 
+from typing import Any   # ← в шапку файла
 from szi_api_client.cli import (
     build_provider,
     choose_ip,
@@ -20,15 +21,16 @@ from szi_api_client.providers.vt import VirusTotalProvider
 
 KNOWN_MALICIOUS_IP = "198.51.100.99"
 
-
-def _settings(**overrides) -> Settings:
-    base = dict(
-        vt_api_key=None,
-        opentip_api_key=None,
-        timeout=10,
-        retries=1,
-        log_level="WARNING",
-    )
+def _settings(**overrides: Any) -> Settings:
+    # dict[str, Any]: значения разнотипные, поэтому не даём Pylance
+    # вывести слишком узкий union.
+    base: dict[str, Any] = {
+        "vt_api_key": None,
+        "opentip_api_key": None,
+        "timeout": 10,
+        "retries": 1,
+        "log_level": "WARNING",
+    }
     base.update(overrides)
     return Settings(**base)
 

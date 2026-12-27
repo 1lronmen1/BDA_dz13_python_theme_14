@@ -12,13 +12,26 @@ from szi_api_client.providers.base import LookupResult
 
 logger = logging.getLogger(__name__)
 
-DEFAULT_FIXTURES_DIR = Path("fixtures") / "mock_ip"
+#: Путь к фикстурам считаем от корня репозитория (на 2 уровня выше этого файла),
+#: а не от cwd — чтобы mock работал при запуске из любой директории.
+#: szi_api_client/providers/mock.py → parents[2] = корень репо.
+DEFAULT_FIXTURES_DIR = Path(__file__).resolve().parents[2] / "fixtures" / "mock_ip"
 
 
 class MockProvider:
     """Провайдер-заглушка, читающий локальные JSON-файлы."""
 
     name = "mock"
+
+    # -- ресурсов нет, но контракт Provider требует close() --
+    def close(self) -> None:
+        return None
+
+    def __enter__(self) -> "MockProvider":
+        return self
+
+    def __exit__(self, *exc_info) -> None:
+        self.close()
 
     def __init__(self, fixtures_dir: Optional[Path] = None) -> None:
         self.fixtures_dir = Path(fixtures_dir) if fixtures_dir else DEFAULT_FIXTURES_DIR
@@ -43,7 +56,13 @@ class MockProvider:
                 body={"error": str(exc)},
             ) from exc
 
+        # Гарантируем ПОЛНЫЙ набор полей LookupResult — даже если фикстура
+        # минимальна. Если в фикстуре нет вердикта — считаем "unknown"
+        # (а не "clean": мы не знаем, а не «точно чисто»).
         data.setdefault("provider", "mock")
         data.setdefault("ip", ip)
+        data.setdefault("malicious", 0)
+        data.setdefault("suspicious", 0)
+        data.setdefault("verdict", "unknown")
         data.setdefault("raw", data)
         return data  # type: ignore[return-value]
