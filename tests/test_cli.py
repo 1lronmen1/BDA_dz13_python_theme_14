@@ -225,3 +225,43 @@ def test_main_invalid_ip_in_menu_returns_error(capsys, tmp_path, monkeypatch):
     assert code == 2
     err = capsys.readouterr().err
     assert "IP" in err
+
+def test_main_saves_report_by_default(capsys, tmp_path, monkeypatch):
+    """По умолчанию результат сохраняется в outputs/report.json."""
+    monkeypatch.chdir(tmp_path)
+    code = main(
+        argv=["--provider", "mock", "--ip", KNOWN_MALICIOUS_IP],
+        settings=_settings(),
+    )
+    assert code == 0
+    report = tmp_path / "outputs" / "report.json"
+    assert report.is_file()
+    data = json.loads(report.read_text(encoding="utf-8"))
+    assert data["provider"] == "mock"
+    assert data["verdict"] == "malicious"
+
+
+def test_main_no_output_skips_saving(capsys, tmp_path, monkeypatch):
+    monkeypatch.chdir(tmp_path)
+    code = main(
+        argv=["--provider", "mock", "--ip", KNOWN_MALICIOUS_IP, "--no-output"],
+        settings=_settings(),
+    )
+    assert code == 0
+    assert not (tmp_path / "outputs").exists()
+
+
+def test_main_custom_output_path(capsys, tmp_path, monkeypatch):
+    monkeypatch.chdir(tmp_path)
+    custom = tmp_path / "custom" / "my_report.json"
+    code = main(
+        argv=[
+            "--provider", "mock", "--ip", KNOWN_MALICIOUS_IP,
+            "--output", str(custom),
+        ],
+        settings=_settings(),
+    )
+    assert code == 0
+    assert custom.is_file()
+    data = json.loads(custom.read_text(encoding="utf-8"))
+    assert data["verdict"] == "malicious"

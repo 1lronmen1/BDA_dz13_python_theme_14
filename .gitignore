@@ -30,8 +30,8 @@ logs/
 .DS_Store
 Thumbs.db
 
-# --- Артефакты запуска (перегенерируются) ---
-outputs/*.json
+# --- Артефакты запуска ---
+# outputs/report.json — НЕ игнорируем: по заданию JSON-файл должен быть в репо.
 outputs/*.csv
 outputs/*.png
 !outputs/.gitkeep
