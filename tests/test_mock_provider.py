@@ -62,7 +62,11 @@ def test_fixture_without_optional_fields_is_normalized(tmp_path):
     assert result["raw"] == {"hello": "world"}
 
 
-def test_default_fixtures_dir_is_relative_to_cwd():
-    # без аргумента — папка fixtures/mock_ip относительно текущей директории
+def test_default_fixtures_dir_points_to_repo_root():
+    """DEFAULT_FIXTURES_DIR привязан к корню репо, а не к cwd."""
     p = MockProvider()
-    assert p.fixtures_dir == Path("fixtures") / "mock_ip"
+    assert p.fixtures_dir.name == "mock_ip"
+    assert p.fixtures_dir.parent.name == "fixtures"
+    # это абсолютный путь и он существует
+    assert p.fixtures_dir.is_absolute()
+    assert p.fixtures_dir.is_dir()
