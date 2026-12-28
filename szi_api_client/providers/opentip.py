@@ -8,9 +8,9 @@ Endpoint:     GET /api/v1/search/ip?request={ip}
 from __future__ import annotations
 
 import logging
-from typing import Optional
+from typing import Self
 
-from szi_api_client.http_client import ApiClient, ApiError, AuthError
+from szi_api_client.http_client import ApiClient, AuthError
 from szi_api_client.providers.base import LookupResult
 
 logger = logging.getLogger(__name__)
@@ -28,7 +28,7 @@ ZONE_TO_VERDICT = {
 }
 
 
-def compute_verdict_from_zone(zone: Optional[str]) -> str:
+def compute_verdict_from_zone(zone: str | None) -> str:
     """Нормализовать вердикт по цветовой зоне OpenTIP.
 
     >>> compute_verdict_from_zone("Red")
@@ -74,7 +74,7 @@ class OpenTipProvider:
 
     name = "opentip"
 
-    def __init__(self, api_key: Optional[str], client: Optional[ApiClient] = None) -> None:
+    def __init__(self, api_key: str | None, client: ApiClient | None = None) -> None:
         if not api_key or not api_key.strip():
             raise AuthError(
                 "OPENTIP_API_KEY не задан — провайдер opentip недоступен",
@@ -86,7 +86,7 @@ class OpenTipProvider:
             headers={"x-api-key": api_key.strip()},
         )
 
-    def __enter__(self) -> "OpenTipProvider":
+    def __enter__(self) -> Self:
         return self
 
     def __exit__(self, *exc_info) -> None:

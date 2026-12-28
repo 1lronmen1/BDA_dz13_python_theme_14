@@ -5,7 +5,7 @@ from __future__ import annotations
 import json
 import logging
 from pathlib import Path
-from typing import Optional
+from typing import Self
 
 from szi_api_client.http_client import NotFoundError
 from szi_api_client.providers.base import LookupResult
@@ -27,13 +27,13 @@ class MockProvider:
     def close(self) -> None:
         return None
 
-    def __enter__(self) -> "MockProvider":
+    def __enter__(self) -> Self:
         return self
 
     def __exit__(self, *exc_info) -> None:
         self.close()
 
-    def __init__(self, fixtures_dir: Optional[Path] = None) -> None:
+    def __init__(self, fixtures_dir: Path | None = None) -> None:
         self.fixtures_dir = Path(fixtures_dir) if fixtures_dir else DEFAULT_FIXTURES_DIR
 
     def lookup_ip(self, ip: str) -> LookupResult:

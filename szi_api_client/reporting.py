@@ -5,7 +5,7 @@ from __future__ import annotations
 import json
 import logging
 from pathlib import Path
-from typing import Any, Optional
+from typing import Any
 
 logger = logging.getLogger(__name__)
 
@@ -13,7 +13,7 @@ DEFAULT_OUTPUT_DIR = Path("outputs")
 DEFAULT_OUTPUT_FILE = "report.json"
 
 
-def default_output_path(output_dir: Optional[Path] = None) -> Path:
+def default_output_path(output_dir: Path | None = None) -> Path:
     """Путь по умолчанию: ``outputs/report.json`` (или <output_dir>/report.json)."""
     base = Path(output_dir) if output_dir else DEFAULT_OUTPUT_DIR
     return base / DEFAULT_OUTPUT_FILE

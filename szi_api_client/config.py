@@ -9,7 +9,6 @@ from __future__ import annotations
 import logging
 import os
 from dataclasses import dataclass
-from typing import Optional
 
 from dotenv import load_dotenv
 
@@ -42,8 +41,8 @@ class Settings:
         log_level: уровень логирования (DEBUG/INFO/WARNING/ERROR/CRITICAL).
     """
 
-    vt_api_key: Optional[str]
-    opentip_api_key: Optional[str]
+    vt_api_key: str | None
+    opentip_api_key: str | None
     timeout: int
     retries: int
     log_level: str
@@ -59,7 +58,7 @@ class Settings:
                 f"получено: {self.log_level!r}"
             )
 
-    def key_for(self, provider: str) -> Optional[str]:
+    def key_for(self, provider: str) -> str | None:
         """Вернуть ключ для провайдера или None, если он не задан.
 
         Провайдеры без ключей (например, mock) сюда не ходят.
@@ -81,7 +80,7 @@ def _env_int(name: str, default: int) -> int:
         raise ValueError(f"{name} должно быть целым числом, получено: {raw!r}") from exc
 
 
-def _clean_optional(raw: Optional[str]) -> Optional[str]:
+def _clean_optional(raw: str | None) -> str | None:
     """Пустая строка в .env (KEY=) → None, чтобы не считать пустой ключ валидным."""
     if raw is None:
         return None
@@ -89,7 +88,7 @@ def _clean_optional(raw: Optional[str]) -> Optional[str]:
     return value or None
 
 
-def load_settings(env_file: Optional[str] = None) -> Settings:
+def load_settings(env_file: str | None = None) -> Settings:
     """Прочитать настройки из окружения (и, опционально, из .env-файла).
 
     Args:

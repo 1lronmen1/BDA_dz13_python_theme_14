@@ -1,10 +1,10 @@
 """Тесты CLI — без сети (mock), без реальных ключей."""
 
 import json
+from typing import Any  # ← в шапку файла
 
 import pytest
 
-from typing import Any   # ← в шапку файла
 from szi_api_client.cli import (
     build_provider,
     choose_ip,
@@ -14,7 +14,7 @@ from szi_api_client.cli import (
     parse_args,
 )
 from szi_api_client.config import Settings
-from szi_api_client.http_client import AuthError
+from szi_api_client.http_client import AuthError, NotFoundError
 from szi_api_client.providers.mock import MockProvider
 from szi_api_client.providers.opentip import OpenTipProvider
 from szi_api_client.providers.vt import VirusTotalProvider
@@ -166,10 +166,11 @@ def test_lookup_mock_failure_propagates(monkeypatch, tmp_path):
     monkeypatch.setattr("szi_api_client.providers.mock.DEFAULT_FIXTURES_DIR", tmp_path)
     # пересоздадим MockProvider без явного fixtures_dir — возьмёт DEFAULT
     import importlib
+
     from szi_api_client.providers import mock as mock_module
     importlib.reload(mock_module)
 
-    with pytest.raises(Exception):
+    with pytest.raises(NotFoundError):
         lookup_with_fallback("mock", "10.0.0.1", _settings())
 
 

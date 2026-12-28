@@ -7,7 +7,7 @@
 from __future__ import annotations
 
 import logging
-from typing import Optional
+from typing import Self
 
 from szi_api_client.http_client import ApiClient, ApiError, AuthError
 from szi_api_client.providers.base import LookupResult
@@ -52,7 +52,7 @@ class VirusTotalProvider:
 
     name = "vt"
 
-    def __init__(self, api_key: Optional[str], client: Optional[ApiClient] = None) -> None:
+    def __init__(self, api_key: str | None, client: ApiClient | None = None) -> None:
         if not api_key or not api_key.strip():
             raise AuthError(
                 "VT_API_KEY не задан — провайдер vt недоступен",
@@ -65,7 +65,7 @@ class VirusTotalProvider:
         )
 
     # -- контекстный менеджер: закрывает клиент, если он наш --
-    def __enter__(self) -> "VirusTotalProvider":
+    def __enter__(self) -> Self:
         return self
 
     def __exit__(self, *exc_info) -> None:

@@ -1,5 +1,7 @@
 """Тесты config.py — без сети, только окружение."""
 
+from dataclasses import FrozenInstanceError
+
 import pytest
 
 from szi_api_client.config import (
@@ -110,5 +112,5 @@ def test_settings_is_immutable():
         vt_api_key=None, opentip_api_key=None,
         timeout=10, retries=1, log_level="INFO",
     )
-    with pytest.raises(Exception):          # FrozenInstanceError
+    with pytest.raises(FrozenInstanceError):
         s.timeout = 999  # type: ignore[misc]

@@ -7,7 +7,7 @@ import ipaddress
 import json
 import logging
 import sys
-from typing import Callable, Optional
+from collections.abc import Callable
 from pathlib import Path
 
 from szi_api_client.config import Settings, load_settings
@@ -76,7 +76,7 @@ def _validate_ip(value: str) -> str:
     return value
 
 
-def parse_args(argv: Optional[list[str]] = None) -> argparse.Namespace:
+def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(
         prog="szi-api-client",
         description=(
@@ -213,8 +213,8 @@ def lookup_with_fallback(provider_name: str, ip: str, settings: Settings) -> Loo
 # Точка входа
 # ---------------------------------------------------------------------------
 def main(
-    argv: Optional[list[str]] = None,
-    settings: Optional[Settings] = None,
+    argv: list[str] | None = None,
+    settings: Settings | None = None,
     input_fn: Callable[[str], str] = input,
 ) -> int:
     """Точка входа CLI. Возвращает код выхода (0 — успех, 1 — ошибка)."""

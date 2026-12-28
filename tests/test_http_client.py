@@ -132,7 +132,9 @@ def test_request_exception_raises_api_error(client):
 
 def test_trailing_slash_in_base_url():
     # base_url с / на конце — не должен ломать склейку пути
-    with ApiClient(f"{BASE}/", headers={}, timeout=5, retries=0) as c:
-        with requests_mock.Mocker() as m:
-            m.get(URL, json={"ok": 1})
-            assert c.get_json("/v1/resource") == {"ok": 1}
+    with (
+        ApiClient(f"{BASE}/", headers={}, timeout=5, retries=0) as c,
+        requests_mock.Mocker() as m,
+    ):
+        m.get(URL, json={"ok": 1})
+        assert c.get_json("/v1/resource") == {"ok": 1}

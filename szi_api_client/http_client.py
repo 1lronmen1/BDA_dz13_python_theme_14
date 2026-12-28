@@ -13,7 +13,8 @@ from __future__ import annotations
 
 import logging
 import time
-from typing import Any, Mapping, Optional
+from collections.abc import Mapping
+from typing import Any, Self
 
 import requests
 from requests.adapters import HTTPAdapter
@@ -45,7 +46,7 @@ class ApiError(RuntimeError):
         body: тело ответа (если было, обычно dict или str).
     """
 
-    def __init__(self, message: str, status: Optional[int] = None, body: Any = None):
+    def __init__(self, message: str, status: int | None = None, body: Any = None):
         super().__init__(message)
         self.status = status
         self.body = body
@@ -80,7 +81,7 @@ class ApiClient:
     def __init__(
         self,
         base_url: str,
-        headers: Optional[Mapping[str, str]] = None,
+        headers: Mapping[str, str] | None = None,
         timeout: int = 15,
         retries: int = 3,
         backoff_factor: float = 0.5,
@@ -104,7 +105,7 @@ class ApiClient:
         self._session.mount("https://", adapter)
 
     # -- контекстный менеджер (для with ApiClient(...) as c:) --
-    def __enter__(self) -> "ApiClient":
+    def __enter__(self) -> Self:
         return self
 
     def __exit__(self, *exc_info) -> None:

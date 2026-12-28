@@ -5,7 +5,6 @@ import requests_mock
 
 from szi_api_client.http_client import (
     ApiClient,
-    ApiError,
     AuthError,
     NotFoundError,
     RateLimitError,
