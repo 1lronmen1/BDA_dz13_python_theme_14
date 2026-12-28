@@ -1,22 +1,35 @@
 {
-  "provider": "mock",
-  "ip": "198.51.100.99",
-  "malicious": 12,
-  "suspicious": 3,
-  "verdict": "malicious",
+  "provider": "opentip",
+  "ip": "8.8.8.8",
+  "malicious": 0,
+  "suspicious": 0,
+  "verdict": "clean",
   "raw": {
-    "ip": "198.51.100.99",
-    "country": "US",
-    "as_owner": "Demo Cloud C",
-    "last_analysis_stats": {
-      "malicious": 12,
-      "suspicious": 3,
-      "harmless": 55,
-      "undetected": 5
+    "Zone": "Green",
+    "IpGeneralInfo": {
+      "Status": "known",
+      "CountryCode": "US",
+      "HitsCount": 100000,
+      "FirstSeen": "2014-06-07T22:51:00Z",
+      "Ip": "8.8.8.8",
+      "Categories": [
+        "CATEGORY_NAT_GATEWAY"
+      ],
+      "CategoriesWithZone": [
+        {
+          "Name": "CATEGORY_NAT_GATEWAY",
+          "Zone": "Grey"
+        }
+      ]
     },
-    "comments": [
-      "SOC: C2-сервер, наблюдали beacon каждые 60 с",
-      "SOC: блокировать на периметре"
-    ]
+    "IpWhoIs": {
+      "Net": {
+        "RangeStart": "8.8.8.0",
+        "RangeEnd": "8.8.8.255",
+        "Created": "2023-12-28T17:24:33Z",
+        "Changed": "2023-12-28T17:24:56Z",
+        "Name": "GOGL"
+      }
+    }
   }
 }
